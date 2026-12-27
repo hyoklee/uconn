@@ -1,7 +1,6 @@
 #!/bin/bash
 # usage: ingest.sh   (after stage.sh and clio_run.sh)
-# clio-cae returns once the transfers are scheduled, not done, so compare
-# clio-core with the files until every HDF5 dataset is there, value for value
+# Then compare clio-core with the files until every HDF5 dataset is there, value for value
 # (UCONN_INGEST_WAIT seconds at most, default 600).
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)

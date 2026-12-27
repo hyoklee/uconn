@@ -5,8 +5,8 @@ by omni.yaml, a clio-core CAE OMNI file. Do NOT download anything.
 
 Step 1, ingest: a clio-core runtime is already running and empty. Do not start, stop or
 restart any runtime or server. In a shell run `source ./clio_env.sh`, then
-`clio-cae omni.yaml`. It only schedules the transfers: poll cte_read.datasets() until the
-HDF5 datasets of every file are there and their number stops growing.
+`clio-cae omni.yaml`. Check that it succeeded and that cte_read.datasets() lists the HDF5
+datasets of every file.
 
 Step 2, verify: read the data from clio-core only, with "$UCONN_PY" (numpy, scipy,
 pandas, scikit-learn) and `import cte_read as cr` (read its docstring). Identify every

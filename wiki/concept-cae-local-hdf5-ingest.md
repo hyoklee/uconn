@@ -7,9 +7,10 @@ files, 108,003,486 bytes in 18 datasets, on 2026-12-27.
   the assimilator from the source protocol. `file::` with `format: "hdf5"`
   stored the files as raw bytes, reported success and made no dataset tags.
   [make_omni.py](../omni/make_omni.py) writes the right protocol.
-- **`clio-cae` returns before the data is in.** It only schedules the
-  transfers. [ingest.sh](../bench/uconn/ingest.sh) therefore polls
-  [compare_cte.py](../src/ref/compare_cte.py) until every dataset matches the
+- **Transfers run in order, and `clio-cae` waits for them** (CAE README and
+  `Runtime::ParseOmni`), although its closing note calls the assimilation
+  asynchronous. [ingest.sh](../bench/uconn/ingest.sh) still checks with
+  [compare_cte.py](../src/ref/compare_cte.py) that every dataset matches the
   file in dtype, shape and bytes.
 - **Covered by the test:** gzip-chunked float64, contiguous float32 and int64,
   fixed-length and variable-length strings, a scalar, and a group name with a
@@ -34,3 +35,17 @@ the same synthetic files and a five-line synthetic "paper" (2026-12-27):
 - clio-agent runs here without its OS sandbox: Aurora's login node does not
   allow unprivileged user namespaces. Its commands can write anywhere the
   user can.
+
+## Browser-only downloads in CAE
+
+hyoklee/core branch `feat/cae-manual-download` (from `dev` 94beb6797, not
+merged). CAE does not try to pass a browser check.
+
+- **Detection:** on `cf-mitigated: challenge`, CAE stops at the first request
+  and `clio-cae` names the transfer and the URL. Confirmed on this dataset's
+  `LICENSE.txt` link on 2026-12-27.
+- **`local_copy:` and `sha256:`** in an OMNI transfer: `src` keeps the https URL
+  as the origin, and the downloaded file is checked and ingested instead.
+- It does not open zips, so `Dataset.zip` is still unpacked by
+  [stage.sh](../bench/uconn/stage.sh).
+- 51 CAE tests pass, and a synthetic HDF5 file came through identical.

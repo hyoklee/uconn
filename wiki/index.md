@@ -11,4 +11,4 @@
 ## Concepts
 
 - [Paper vs data](concept-paper-vs-data.md) — the claims to check and their verdicts
-- [CAE local HDF5 ingest](concept-cae-local-hdf5-ingest.md) — `hdf5::` not `file::`; the ingest is asynchronous
+- [CAE local HDF5 ingest](concept-cae-local-hdf5-ingest.md) — `hdf5::` not `file::`; browser-only downloads
