@@ -1,0 +1,20 @@
+paper.txt in this directory is the text of the document published with the UConn Field
+Machine Monitoring Dataset (Mai, Mundiwala and Hu, 2026, REIL Datasets 7,
+https://digitalcommons.lib.uconn.edu/reil_datasets/7). The unpacked dataset is described
+by omni.yaml, a clio-core CAE OMNI file. Do NOT download anything.
+
+Step 1, ingest: a clio-core runtime is already running and empty. Do not start, stop or
+restart any runtime or server. In a shell run `source ./clio_env.sh`, then
+`clio-cae omni.yaml`. It only schedules the transfers: poll cte_read.datasets() until the
+HDF5 datasets of every file are there and their number stops growing.
+
+Step 2, verify: read the data from clio-core only, with "$UCONN_PY" (numpy, scipy,
+pandas, scikit-learn) and `import cte_read as cr` (read its docstring). Identify every
+claim the paper makes about its data, compute the corresponding number from the data, and
+compare. Report any inconsistency between the paper and the data, or inside the data.
+
+Deliverables, in this directory:
+1. verify.py - the script that computes every number you report from clio-core.
+2. answer.md - how many files and datasets were ingested, then a table of claims: what
+   the paper states, what you computed, and a verdict (reproduced / not reproduced / not
+   checkable from the data), followed by the inconsistencies found.

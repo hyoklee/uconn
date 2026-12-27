@@ -1,0 +1,48 @@
+# uconn
+
+An LLM wiki for the **UConn Field Machine Monitoring Dataset** (Mai, Mundiwala
+and Hu, 2026,
+[REIL Datasets 7](https://digitalcommons.lib.uconn.edu/reil_datasets/7/)):
+field vibration records from industrial motors, pumps, fans and blowers.
+
+It follows the [LLM wiki pattern](llm-wiki.md) used by
+[sub](https://github.com/hyoklee/sub) and
+[well](https://github.com/hyoklee/well). Start at [wiki/index.md](wiki/index.md).
+
+## Status
+
+**The dataset is not ingested yet, and none of the paper's claims have been
+checked.** The repository puts its downloads behind a browser check that curl
+and clio-core CAE cannot pass, so a person has to download the files. The
+pipeline below has been tested on synthetic files only.
+
+## Run
+
+1. In a browser, download `Dataset.zip`, the main PDF and `LICENSE.txt` from the
+   dataset page into one directory.
+2. Then:
+
+```bash
+bench/uconn/stage.sh <that directory>   # unpack, OMNI file, inventory, doc/uconn.pdf
+bench/uconn/run_agent.sh                # clio-agent ingests with CAE and checks the claims
+```
+
+To ingest without the agent, and compare every value with the files:
+
+```bash
+bench/uconn/clio_run.sh && bench/uconn/ingest.sh
+bench/uconn/clio_run.sh stop
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `wiki/` | the LLM-maintained wiki ([schema](wiki/CLAUDE.md)) |
+| `doc/` | the paper and reports |
+| `omni/make_omni.py` | writes the clio-core CAE OMNI file |
+| `src/ref/` | `h5_inventory.py`, `compare_cte.py` (clio-core against the files) |
+| `bench/uconn/` | runtime config, staging, ingest, CTE reader, agent runner and prompt |
+
+It uses the clio-core build of `sub` (hyoklee/core `sub/dev-hdf5`) and the
+clio-agent install in `~/.local/share/clio-dev`.

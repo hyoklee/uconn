@@ -1,0 +1,30 @@
+# Private clio-core runtime for the UConn Field Machine Monitoring Dataset
+# (port 9816, apart from sub's 9815 and the Well's 9814). RAM tier only.
+networking:
+  port: 9816
+runtime:
+  num_threads: 32
+  queue_depth: 8192
+compose:
+  - mod_name: clio_bdev
+    pool_name: "ram::uconn_default_bdev"
+    pool_query: local
+    pool_id: "301.0"
+    bdev_type: ram
+    capacity: "4g"
+  - mod_name: clio_cae_core
+    pool_name: cae_main
+    pool_query: local
+    pool_id: "400.0"
+    next_pool_id: "512.0"
+  - mod_name: clio_cte_core
+    pool_name: cte_main
+    pool_query: local
+    pool_id: "512.0"
+    storage:
+      - path: "ram::uconn_cte_ram"
+        bdev_type: "ram"
+        capacity_limit: "40g"
+        score: 1.0
+    dpe:
+      dpe_type: "max_bw"

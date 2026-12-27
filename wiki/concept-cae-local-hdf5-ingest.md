@@ -1,0 +1,36 @@
+# Concept: ingesting local HDF5 files with CAE
+
+Measured with clio-core `sub/dev-hdf5` (c09dc9aa8) on three **synthetic** HDF5
+files, 108,003,486 bytes in 18 datasets, on 2026-12-27.
+
+- **Use `hdf5::<path>`, not `file::<path>`.** CAE's `AssimilatorFactory` picks
+  the assimilator from the source protocol. `file::` with `format: "hdf5"`
+  stored the files as raw bytes, reported success and made no dataset tags.
+  [make_omni.py](../omni/make_omni.py) writes the right protocol.
+- **`clio-cae` returns before the data is in.** It only schedules the
+  transfers. [ingest.sh](../bench/uconn/ingest.sh) therefore polls
+  [compare_cte.py](../src/ref/compare_cte.py) until every dataset matches the
+  file in dtype, shape and bytes.
+- **Covered by the test:** gzip-chunked float64, contiguous float32 and int64,
+  fixed-length and variable-length strings, a scalar, and a group name with a
+  space. All 18 datasets were identical.
+- **Tags:** `uconn/field_machines/<path in the zip>/<HDF5 path>`.
+
+The zip is unpacked first, as CAE reads zip members only from web sources.
+
+## clio-agent smoke test
+
+[run_agent.sh](../bench/uconn/run_agent.sh) with muse-spark-bf16 on Tara, on
+the same synthetic files and a five-line synthetic "paper" (2026-12-27):
+
+- The agent ran `clio-cae` itself. An independent `compare_cte.py` afterwards
+  found all 18 datasets identical.
+- It reproduced the three true claims and rejected the planted false one
+  (250,000 samples per asset; the files hold 200,000 to 200,002).
+- The files and the paper both said they were synthetic, so this tests the
+  path, not the quality of the agent's judgement on real data.
+- It found that `cte_read.datasets()` also counted a README. Fixed.
+- Minerva has retired muse-spark-bf16 (HTTP 410), so Tara is the default.
+- clio-agent runs here without its OS sandbox: Aurora's login node does not
+  allow unprivileged user namespaces. Its commands can write anywhere the
+  user can.
