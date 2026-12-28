@@ -10,7 +10,7 @@ datasets of every file.
 
 Step 2, verify: read the data from clio-core only, with "$UCONN_PY" (numpy, scipy,
 pandas, scikit-learn) and `import cte_read as cr` (read its docstring). Identify every
-claim the paper makes about its data, compute the corresponding number from the data, and
+claim paper.txt makes about its data, compute the corresponding number from the data, and
 compare. Report any inconsistency between the paper and the data, or inside the data.
 
 Deliverables, in this directory:

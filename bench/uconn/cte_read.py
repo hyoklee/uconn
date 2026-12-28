@@ -5,6 +5,8 @@ Dataset.zip under the tag prefix "uconn/field_machines":
   uconn/field_machines/<file>          a non-HDF5 file: read_bytes(tag)
   uconn/field_machines/<file>/<path>   an HDF5 dataset: read_array(tag),
                                        shape(tag), attributes(tag)
+Files and HDF5 groups are tags too, and hold their HDF5 attributes:
+attributes("uconn/field_machines/<file>[/<group>]").
 datasets() lists the HDF5 dataset tags; tags(regex) lists any tags.
 Environment: `source clio_env.sh` first. Adapted from ~/sub bench/sub.
 """

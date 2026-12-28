@@ -1,0 +1,6 @@
+[Only the abstract from the record's web page, https://digitalcommons.lib.uconn.edu/reil_datasets/7/
+(read 2026-12-28). The full document was not available.]
+
+UConn Field Machine Monitoring Dataset. Mai, Thanh; Mundiwala, Mohammad; Hu, Chao (2026).
+
+The UConn Field Machine Monitoring Dataset contains multi-year vibration records from 50 industrial assets that include motors, pumps, fans, and blowers, monitored in the field with Grace Technologies' IIoT (GraceSense). Each node reports velocity RMS amplitudes in seven frequency bands, computed on the edge, measured from the tri-axial accelerometer signal. Together, the nodes contain over 70 machine-years of observations, from 1-minute to hourly sampling intervals. The field data is largely unlabeled, across variations in load, speed, and operating state. A subset of Grace's monitoring data are released, as single HDF5 files per asset. Possible Prognostics and Health Management (PHM) tasks include: unsupervised learning, anomaly detection, and risk prediction on real machine health monitoring field data.

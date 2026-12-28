@@ -11,10 +11,9 @@ It follows the [LLM wiki pattern](llm-wiki.md) used by
 
 ## Status
 
-**The dataset is not ingested yet, and none of the paper's claims have been
-checked.** The repository puts its downloads behind a browser check that curl
-and clio-core CAE cannot pass, so a person has to download the files. The
-pipeline below has been tested on synthetic files only.
+The dataset is ingested into clio-core and identical to the files. The claims in
+its **abstract** are checked: [results](wiki/concept-paper-vs-data.md). The main
+PDF has not been read yet, so its claims are not covered.
 
 ## Run
 
@@ -26,6 +25,8 @@ pipeline below has been tested on synthetic files only.
 bench/uconn/stage.sh <that directory>   # unpack, OMNI file, inventory, doc/uconn.pdf
 bench/uconn/run_agent.sh                # clio-agent ingests with CAE and checks the claims
 ```
+
+Without the PDF, use `UCONN_PAPER=$PWD/doc/abstract.txt bench/uconn/run_agent.sh`.
 
 To ingest without the agent, and compare every value with the files:
 
@@ -41,7 +42,7 @@ bench/uconn/clio_run.sh stop
 | `wiki/` | the LLM-maintained wiki ([schema](wiki/CLAUDE.md)) |
 | `doc/` | the paper and reports |
 | `omni/make_omni.py` | writes the clio-core CAE OMNI file |
-| `src/ref/` | `h5_inventory.py`, `compare_cte.py` (clio-core against the files) |
+| `src/ref/` | `h5_inventory.py`, `compare_cte.py` (clio-core against the files), `check_claims.py` |
 | `bench/uconn/` | runtime config, staging, ingest, CTE reader, agent runner and prompt |
 
 It uses the clio-core build of `sub` (hyoklee/core `sub/dev-hdf5`) and the

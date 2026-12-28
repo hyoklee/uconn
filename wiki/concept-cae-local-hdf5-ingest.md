@@ -1,5 +1,18 @@
 # Concept: ingesting local HDF5 files with CAE
 
+## Real data
+
+On 2026-12-28 CAE ingested the 50 files of the
+[dataset](source-digital-commons.md). All 4,512 datasets (1,122,874,320 bytes)
+and all 2,400 file and group attribute sets are identical to the files
+([compare.json](../bench/uconn/results/compare.json)). Ingest and value
+comparison together took about 6 s with a RAM tier.
+
+CAE keeps files and groups as tags of their own, which hold their HDF5
+attributes: `cte_read.attributes("uconn/field_machines/<file>[/<group>]")`.
+
+## Synthetic tests
+
 Measured with clio-core `sub/dev-hdf5` (c09dc9aa8) on three **synthetic** HDF5
 files, 108,003,486 bytes in 18 datasets, on 2026-12-27.
 

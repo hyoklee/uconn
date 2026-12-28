@@ -21,7 +21,10 @@ export CLIO_AGENT_HOME=$w.home
 mkdir -p "$w" "$CLIO_AGENT_HOME"
 cp "$here/prompt.txt" "$here/cte_read.py" "$here/clio_uconn.yaml" "$w/"
 cp "$omni" "$w/omni.yaml"
-pdftotext -layout "$paper" "$w/paper.txt"
+case $paper in
+  *.txt) cp "$paper" "$w/paper.txt" ;;   # e.g. doc/abstract.txt while the PDF is missing
+  *) pdftotext -layout "$paper" "$w/paper.txt" ;;
+esac
 { echo "export UCONN_PY=$UCONN_PY CLIO_SERVER_CONF=$w/clio_uconn.yaml"; cat "$here/clio_env.sh"; } > "$w/clio_env.sh"
 "$here/clio_run.sh" || exit 1
 V=$CLIO_PREFIX/clio-agent/.venv

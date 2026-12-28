@@ -6,9 +6,12 @@ Grace Technologies' GraceSense nodes. Each node reports velocity RMS in seven
 frequency bands from a tri-axial accelerometer
 ([record](source-digital-commons.md)).
 
-**State on 2026-12-27: the real data is not ingested and no claim has been
-checked.** The repository's file links refuse automated downloads, so
-`Dataset.zip` and the paper have to be downloaded in a browser first. The
-ingest path works on synthetic HDF5 files
-([details](concept-cae-local-hdf5-ingest.md)). The claims waiting for the data
-are in [Paper vs data](concept-paper-vs-data.md).
+**State on 2026-12-28.** The dataset is in clio-core, identical to the files
+([ingest](concept-cae-local-hdf5-ingest.md)), and the abstract's claims are
+checked ([Paper vs data](concept-paper-vs-data.md)). Most hold. Three need care:
+
+- "Over 70 machine-years" is 70.9 **node**-years; per machine it is 39.3.
+- "Multi-year": the longest record is 1.54 years, the median 0.94.
+- "1-minute to hourly": 20 of 94 nodes have a median step of 19 or 20 s.
+
+The main PDF and the licence have not been read. The PDF may define these terms.

@@ -1,5 +1,14 @@
 # Log (newest first)
 
+## 2026-12-28 — real data ingested, abstract checked
+- `Dataset.zip` came from the owner's Gofile share. 50 files, 4,512 datasets
+  ingested with CAE and identical to the files.
+- Checked nine abstract claims with `check_claims.py`; clio-agent ran its own
+  ingest and check. Verdicts in [Paper vs data](concept-paper-vs-data.md).
+- `run_agent.sh` takes a text file as the paper; `compare_cte.py` also compares
+  attributes.
+- Still missing: the main PDF and `LICENSE.txt`.
+
 ## 2026-12-27 — CAE: browser-check detection and manual downloads
 - Added to hyoklee/core, branch `feat/cae-manual-download`.
 - Correction: this wiki said that `clio-cae` returns before the data is in. It
