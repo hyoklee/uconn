@@ -1,5 +1,9 @@
 # Log (newest first)
 
+## 2026-12-28 — clio-agent run on the PDF
+- It agrees on the main results. Following its lead, `check_overall.py` found
+  that `overall` breaks its own formula in `asset_2076943/node_2`.
+
 ## 2026-12-28 — PDF and licence read
 - The owner added both to `doc/`. The licence is CC BY 4.0.
 - Re-ingested (identical again) and checked eleven more claims from the PDF.

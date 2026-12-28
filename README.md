@@ -44,7 +44,7 @@ bench/uconn/clio_run.sh stop
 | `wiki/` | the LLM-maintained wiki ([schema](wiki/CLAUDE.md)) |
 | `doc/` | the paper and reports |
 | `omni/make_omni.py` | writes the clio-core CAE OMNI file |
-| `src/ref/` | `h5_inventory.py`, `compare_cte.py` (clio-core against the files), `check_claims.py` |
+| `src/ref/` | `h5_inventory.py`, `compare_cte.py` (clio-core against the files), `check_claims.py`, `check_overall.py` |
 | `bench/uconn/` | runtime config, staging, ingest, CTE reader, agent runner and prompt |
 
 It uses the clio-core build of `sub` (hyoklee/core `sub/dev-hdf5`) and the
