@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute the numbers behind the abstract's claims, from clio-core only.
+"""Compute the numbers behind the claims of the abstract and the PDF, from clio-core only.
 
 usage: PYTHONPATH=bench/uconn:$PYTHONPATH check_claims.py > bench/uconn/results/claims.json
 (after `source bench/uconn/clio_env.sh` and the ingest).
@@ -63,7 +63,7 @@ for (f, n), ch in sorted(tree.items()):
              covered_drop_gaps_s=float(du[du <= cap].sum()), covered_clip_gaps_s=float(np.minimum(du, cap).sum()),
              attr_covered_s=a["exposure_covered_seconds"], attr_span_s=a["exposure_span_seconds"])
     # Is "overall" the root sum of squares of the seven bands?
-    ratio = []
+    ratio, unambig = [], []
     for ax in "xyz":
         common = series[(ax, "overall")][0]
         for b in BANDS:
@@ -71,6 +71,19 @@ for (f, n), ch in sorted(tree.items()):
         at = lambda b: series[(ax, b)][1][np.searchsorted(series[(ax, b)][0], common)]
         rss = np.sqrt(sum(at(b) ** 2 for b in BANDS))
         ratio.append(at("overall")[rss > 0.005] / rss[rss > 0.005])
+        # The same test where no timestamp repeats and every channel has the
+        # same times, so that no pairing choice is involved.
+        chans = [cr.read_array(ch[(ax, b)]["timestamps"]) for b in BANDS + ["overall"]]
+        once = [t[np.isin(t, t[1:][t[1:] == t[:-1]], invert=True)] for t in chans]
+        clean = once[0]
+        for t in once[1:]:
+            clean = np.intersect1d(clean, t, assume_unique=True)
+        rss = np.sqrt(sum(series[(ax, b)][1][np.searchsorted(series[(ax, b)][0], clean)] ** 2 for b in BANDS))
+        ov = series[(ax, "overall")][1][np.searchsorted(series[(ax, "overall")][0], clean)]
+        unambig.append((ov / np.where(rss > 0, rss, np.nan))[rss > 0.005])
+    c = np.concatenate(unambig)
+    r["overall_unambiguous"] = {"n": int(c.size), "within_1pct": int((abs(c - 1) <= 0.01).sum()),
+                                "within_5pct": int((abs(c - 1) <= 0.05).sum())}
     q = np.concatenate(ratio)
     r["overall_over_rss_p05_p50_p95"] = [float(x) for x in np.percentile(q, [5, 50, 95])] if q.size else None
     ori = {ax: {attrs(f, n, f"{ax}_{b}_rms")["ChannelOrientation"] for b in BANDS + ["overall"]} for ax in "xyz"}
@@ -135,5 +148,22 @@ summary = {
     "nodes_without_three_distinct_orientations": [r["file"] + "/" + r["node"] for r in nodes if not r["orientations_distinct"]],
     "overall_over_rss_median_across_nodes": dist([r["overall_over_rss_p05_p50_p95"][1] for r in nodes if r.get("overall_over_rss_p05_p50_p95")]),
     "largest_values": sorted(((r["max"], r["file"] + "/" + r["node"]) for r in nodes), reverse=True)[:5],
+}
+tot = {k: sum(r["overall_unambiguous"][k] for r in nodes) for k in ("n", "within_1pct", "within_5pct")}
+summary["pdf"] = {
+    "observations_sum_of_longest_channel": sum(r["max_channel_samples"] for r in nodes),
+    "observations_sum_of_shortest_channel": sum(r["min_channel_samples"] for r in nodes),
+    "observations_mean_channel": sum(r["values"] / 24 for r in nodes),
+    "observations_distinct_node_times": sum(r["times"] for r in nodes),
+    "gap_cap_over_3_s_counts": dict(sorted(Counter(r["cap_s"] / 3 for r in nodes).items())),
+    "nodes_gap_cap_is_3x_median_step": sum(abs(r["cap_s"] / 3 / r["median_step_s"] - 1) < 0.02 for r in nodes),
+    "nodes_covered_equals_clip": sum(r["covered_clip_gaps_s"] == r["attr_covered_s"] for r in nodes),
+    "nodes_covered_equals_drop": sum(r["covered_drop_gaps_s"] == r["attr_covered_s"] for r in nodes),
+    "nodes_span_equal": sum(r["span_s"] == r["attr_span_s"] for r in nodes),
+    "nodes_median_step_1min_to_1h": sum(59 <= r["median_step_s"] <= 3600 for r in nodes),
+    "overall_vs_rss_unambiguous": tot,
+    "nodes_90pct_of_overall_within_1pct": sum(
+        r["overall_unambiguous"]["within_1pct"] >= 0.9 * r["overall_unambiguous"]["n"] for r in nodes),
+    "figure2_asset_13389654_present": any("13389654" in a["file"] for a in assets),
 }
 json.dump({"summary": summary, "assets": assets, "nodes": nodes}, sys.stdout, indent=1)

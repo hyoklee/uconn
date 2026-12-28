@@ -12,8 +12,10 @@ It follows the [LLM wiki pattern](llm-wiki.md) used by
 ## Status
 
 The dataset is ingested into clio-core and identical to the files. The claims in
-its **abstract** are checked: [results](wiki/concept-paper-vs-data.md). The main
-PDF has not been read yet, so its claims are not covered.
+its abstract and PDF are checked: [results](wiki/concept-paper-vs-data.md).
+
+The dataset and `doc/uconn.pdf` are by Mai, Mundiwala and Hu, under
+[CC BY 4.0](doc/LICENSE.txt). The numbers here are computed from their data.
 
 ## Run
 
@@ -26,7 +28,7 @@ bench/uconn/stage.sh <that directory>   # unpack, OMNI file, inventory, doc/ucon
 bench/uconn/run_agent.sh                # clio-agent ingests with CAE and checks the claims
 ```
 
-Without the PDF, use `UCONN_PAPER=$PWD/doc/abstract.txt bench/uconn/run_agent.sh`.
+To give the agent only the abstract, use `UCONN_PAPER=$PWD/doc/abstract.txt bench/uconn/run_agent.sh`.
 
 To ingest without the agent, and compare every value with the files:
 

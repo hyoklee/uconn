@@ -1,9 +1,11 @@
 # Concept: paper vs data
 
-The PDF is still missing, so these are the claims of the
-[abstract](../doc/abstract.txt) only. Computed on 2026-12-28 from clio-core with
-[check_claims.py](../src/ref/check_claims.py); numbers are in
+Claims of the [abstract](../doc/abstract.txt) and of the
+[PDF](../doc/uconn.pdf) (v1.0, five pages). Computed on 2026-12-28 from
+clio-core with [check_claims.py](../src/ref/check_claims.py); numbers are in
 [claims.json](../bench/uconn/results/claims.json) (`summary` unless noted).
+
+## Abstract
 
 | # | Claim (abstract) | Computed | Verdict |
 |---|---|---|---|
@@ -19,6 +21,31 @@ The PDF is still missing, so these are the claims of the
 
 "Across variations in load, speed, and operating state" is not checkable: the
 files hold no load, speed or state channel.
+
+## PDF
+
+Numbers are in `summary.pdf`.
+
+| # | Claim (PDF) | Computed | Verdict |
+|---|---|---|---|
+| 10 | 94 nodes; 23, 16, 5 and 6 assets with 1, 2, 3 and 4 nodes | the same | reproduced |
+| 11 | 5.9 million total observations | 5.87 million, counting each node's longest channel; 5.85 million for the mean channel; 5.75 million distinct node times | reproduced |
+| 12 | over 70 machine-years | as claim 6; the PDF does not define the term | reproduced as node-years only |
+| 13 | motors, pumps, compressors, conveyor belts and gearboxes | no file names a compressor, conveyor or gearbox; 33 are "Other". The abstract lists fans and blowers instead | motors and pumps reproduced; the rest not checkable |
+| 14 | cadence "often between" 1 per minute and 1 per hour | median step in that range for 74 of 94 nodes | reproduced; the PDF does not mention the 19 to 20 s nodes |
+| 15 | `exposure_span` runs from first to last reading | exact for 94 of 94 nodes | reproduced |
+| 16 | `exposure_gap_cap` is 3 times the reporting interval | 3 times the median step for 61 of 94 nodes; up to 360 times for the rest. The interval itself is not stored | reproduced for 61; not checkable for 33 |
+| 17 | `exposure_covered` is the span with gaps over the cap subtracted | the files keep one cap's length of each such gap (93 of 94 nodes); subtracting whole gaps matches 6 | not reproduced as worded; small effect (70.88 against 70.12 years) |
+| 18 | overall is the root sum of squares of the 7 bands | within 1% for 69% and within 5% for 97% of 16.2 million unambiguous samples | approximate, not exact; cause not known |
+| 19 | timestamps are integer seconds after an asset-level anchor | int32, no calendar dates | reproduced |
+| 20 | Figure 2 shows asset 13389654 | **no such asset in the zip** | not reproduced |
+
+Claim 18 uses only times that all eight channels share and that repeat in none
+of them, with a band total above 0.005 in/s.
+
+The PDF does not repeat "multi-year". It gives the band limits: orders of shaft
+speed for subsync (0.2-0.8), 1x (0.8-1.2), 2x (1.2-2.2), 3x (2.2-3.2) and brg
+(3.2-12.2), then low (12.2 orders to 1,450 Hz) and high (1,450 to 2,900 Hz).
 
 ## Claim 6: how 70 comes about
 
@@ -64,7 +91,8 @@ muse-spark-bf16 on Tara (2026-12-28, 1,288 s) ingested the files itself and
 wrote [answer.md](../doc/agent_20261228/answer.md) and
 [verify.py](../doc/agent_20261228/verify.py). Its ingest matched the files in
 full ([compare_cte.py](../src/ref/compare_cte.py)), and its script ran again
-with the same numbers. It could have read this repo, so it is not a blind check.
+with the same numbers. It had the abstract, not the PDF. It could have read this
+repo, so it is not a blind check.
 
 - **Agrees:** 50 assets, 94 nodes, 70.88 node-years, a longest record of 1.54
   years, median steps from 19 s, repeated timestamps, unequal channels, no labels.

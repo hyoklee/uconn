@@ -5,5 +5,5 @@ __pycache__/
 *.zip
 /ref/
 
-# regenerate with bench/uconn/stage.sh (1 MB; dataset licence unknown)
+# regenerate with bench/uconn/stage.sh (1 MB)
 /bench/uconn/results/inventory.json

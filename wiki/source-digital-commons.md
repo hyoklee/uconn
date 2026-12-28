@@ -7,8 +7,8 @@ Mundiwala, Mohammad; and Hu, Chao, "UConn Field Machine Monitoring Dataset"
 | File | Listed size | State |
 |---|---|---|
 | `Dataset.zip` | 423,017 kB | ingested on 2026-12-28 |
-| main PDF (`article=1005`) | 799 KB | not downloaded, not read |
-| `LICENSE.txt` | 18 kB | not downloaded; the licence is unknown to this wiki |
+| main PDF (`article=1005`) | 799 KB | [doc/uconn.pdf](../doc/uconn.pdf), added by the owner; read |
+| `LICENSE.txt` | 18 kB | [doc/LICENSE.txt](../doc/LICENSE.txt): CC BY 4.0, also stated in the PDF |
 
 **Provenance.** `Dataset.zip` came from a Gofile share supplied by the repo's
 owner, not from UConn directly. It is 433,170,370 bytes, which fits the listed
@@ -31,7 +31,8 @@ ingested), 1,122,874,320 bytes of values in 4,512 HDF5 datasets.
 - Each channel: `timestamps` (int32) and `values` (float32).
 
 Full list: `bench/uconn/results/inventory.json`, written by `stage.sh` and not
-committed while the licence is unknown.
+committed (1 MB, regenerable).
 
 **Related paper.** The record names none. Web, arXiv and Crossref searches
-found no separate paper (2026-12-27), so the main PDF is taken as the paper.
+found no separate paper (2026-12-27), so the main PDF, a dataset
+description, is taken as the paper.
